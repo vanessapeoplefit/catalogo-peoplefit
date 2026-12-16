@@ -1,0 +1,637 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catálogo PeopleFit — Macacões</title>
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #6b7280;
+      --accent: #111827;
+      --primary: #065f46;
+      --primary-hover: #047857;
+      --badge: #ecfdf5;
+      --badge-text: #065f46;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    input[type="search"], select {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    input[type="search"] { min-width: 220px; }
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cart-btn:hover { background: #27272a; }
+    .cart-count {
+      background: #10b981;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      min-width: 22px;
+      text-align: center;
+    }
+    main {
+      max-width: 1280px;
+      margin: 20px auto;
+      padding: 0 20px 64px;
+    }
+    .stats {
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+    .thumb {
+      aspect-ratio: 3 / 4;
+      background: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .zoom-hint {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(17,24,39,0.68);
+      color: #fff;
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+    }
+    .sku {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .stock {
+      background: var(--badge);
+      color: var(--badge-text);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .name {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 2px 0;
+      flex: 1;
+    }
+    .add-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease;
+    }
+    .add-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--badge);
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 4px 6px;
+    }
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .qty-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 60;
+    }
+    .modal.open { display: flex; }
+    .modal img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 30px rgba(0,0,0,0.18);
+    }
+    .drawer-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-header h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .close-btn {
+      border: none;
+      background: #f3f4f6;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cart-empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 16px;
+      font-size: 14px;
+    }
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+    .cart-item img {
+      width: 56px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #f3f4f6;
+      flex-shrink: 0;
+    }
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .cart-item-sku {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .cart-item-name {
+      font-size: 13px;
+      font-weight: 600;
+      margin: 2px 0 6px;
+    }
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .remove-link {
+      margin-left: auto;
+      border: none;
+      background: none;
+      color: #dc2626;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .drawer-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #fafafa;
+    }
+    .note-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .send-wa {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .send-wa:hover { background: #15803d; }
+    .send-wa:disabled { opacity: 0.5; cursor: not-allowed; }
+    .footer-secondary {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-sec {
+      flex: 1;
+      padding: 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sec:disabled { opacity: 0.5; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Catálogo PeopleFit — Macacões</h1>
+        <p>Macacões com estoque disponível • Clique na foto para ampliar</p>
+      </div>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Buscar por nome ou código..." />
+        <select id="sort">
+          <option value="az">Ordem alfabética (A-Z)</option>
+          <option value="code_az">Código (A-Z)</option>
+        </select>
+        <button id="openCartBtn" class="cart-btn" type="button">
+          <span>Sacola</span>
+          <span id="cartCount" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div id="stats" class="stats"></div>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <div id="modal" class="modal" onclick="this.classList.remove('open')">
+    <img id="modalImg" src="" alt="" />
+  </div>
+
+  <div id="cartDrawerBackdrop" class="drawer-backdrop" onclick="if(event.target===this) closeCart()">
+    <aside class="drawer">
+      <div class="drawer-header">
+        <h2>Sua Sacola (<span id="drawerCount">0</span>)</h2>
+        <button class="close-btn" type="button" onclick="closeCart()">×</button>
+      </div>
+      <div id="cartBody" class="drawer-body"></div>
+      <div class="drawer-footer">
+        <input id="customerNote" class="note-input" type="text" placeholder="Seu nome / loja (opcional)" />
+        <button id="sendWaBtn" class="send-wa" type="button">Enviar pedido no WhatsApp</button>
+        <div class="footer-secondary">
+          <button id="copyOrderBtn" class="btn-sec" type="button">Copiar pedido</button>
+          <button id="clearCartBtn" class="btn-sec" type="button">Limpar sacola</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = '5511948926048';
+    const SHOW_STOCK = false;
+    const STORAGE_KEY = "peoplefit_catalogo_macacoes_sacola_v1";
+    const ORDER_HEADER = "Olá! Segue meu pedido do Catálogo de Macacões PeopleFit:";
+    const PRODUCTS = [{"id":16718327387,"codigo":"55","nome":"MACACÃO  LUXEFORM  VERMELHO","imagemLocal":"../online/imagens/55.jpg"},{"id":16676388144,"codigo":"33","nome":"MACACÃO ACTIVE","imagemLocal":"../online/imagens/33.jpg"},{"id":16744858647,"codigo":"83","nome":"MACACÃO BARRIGUINHA LILÁS","imagemLocal":"../online/imagens/83.jpg"},{"id":16748370391,"codigo":"478","nome":"MACACÃO BARRIGUINHA PINK","imagemLocal":"../online/imagens/478.jpg"},{"id":16744859150,"codigo":"84","nome":"MACACÃO BARRIGUINHA PRETO","imagemLocal":"../online/imagens/84.jpg"},{"id":16748344366,"codigo":"464","nome":"MACACÃO BATMAN LOVE VERMELHO","imagemLocal":"../online/imagens/464.jpg"},{"id":16748329043,"codigo":"449","nome":"MACACÃO BATMAN MANGA LONGA BRANCO","imagemLocal":"../online/imagens/449.jpg"},{"id":16748322056,"codigo":"442","nome":"MACACÃO BROCADO MOSTARDA COM ROXO","imagemLocal":"../online/imagens/442.jpg"},{"id":16748373025,"codigo":"482","nome":"MACACÃO CHARM JACQUARD P&B","imagemLocal":"../online/imagens/482.jpg"},{"id":16748372715,"codigo":"480","nome":"MACACÃO CHARM ONCINHA ROSA","imagemLocal":"../online/imagens/480.jpg"},{"id":16748372774,"codigo":"481","nome":"MACACÃO CHARM PRETO","imagemLocal":"../online/imagens/481.jpg"},{"id":16748319681,"codigo":"440","nome":"MACACÃO COLMÉIA BROCADO AZUL MARINHO","imagemLocal":"../online/imagens/440.jpg"},{"id":16748320736,"codigo":"441","nome":"MACACÃO COLMÉIA INTEIRO MIMOSA LILÁS","imagemLocal":"../online/imagens/441.jpg"},{"id":16744075079,"codigo":"78","nome":"MACACÃO ESCARLATE COBRA VERMELHO","imagemLocal":"../online/imagens/78.jpg"},{"id":16726945057,"codigo":"70","nome":"MACACÃO ESCARLATE ONÇA","imagemLocal":"../online/imagens/70.jpg"},{"id":16726587403,"codigo":"68","nome":"MACACÃO ESCARLATE PRETO","imagemLocal":"../online/imagens/68.jpg"},{"id":16726588813,"codigo":"69","nome":"MACACÃO ESCARLATE VERMELHO","imagemLocal":"../online/imagens/69.jpg"},{"id":16718053436,"codigo":"53","nome":"MACACÃO FENIX BRANCO","imagemLocal":"../online/imagens/53.jpg"},{"id":16718053076,"codigo":"51","nome":"MACACÃO FENIX ESTRELA ROSA","imagemLocal":"../online/imagens/51.jpg"},{"id":16718648638,"codigo":"60","nome":"MACACÃO FENIX TÉTRIS","imagemLocal":"../online/imagens/60.jpg"},{"id":16676387909,"codigo":"25","nome":"MACACÃO FORZA PRETO","imagemLocal":"../online/imagens/25.jpg"},{"id":16748347305,"codigo":"468","nome":"MACACÃO FRENTE UNICA MIMOSA AZUL COM PINK","imagemLocal":"../online/imagens/468.jpg"},{"id":16748347990,"codigo":"469","nome":"MACACÃO GOTA AZUL MARINHO","imagemLocal":"../online/imagens/469.jpg"},{"id":16718732303,"codigo":"61","nome":"MACACÃO ILUSION PRETO","imagemLocal":"../online/imagens/61.jpg"},{"id":16676387208,"codigo":"19","nome":"MACACÃO KIM ONÇA","imagemLocal":"../online/imagens/19.jpg"},{"id":16719193032,"codigo":"62","nome":"MACACÃO KIM ONÇA VERDE COM VERMELHO","imagemLocal":"../online/imagens/62.jpg"},{"id":16718334781,"codigo":"58","nome":"MACACÃO LUMIX ONÇA","imagemLocal":"../online/imagens/58.jpg"},{"id":16676387828,"codigo":"22","nome":"MACACÃO LUMIX ONÇA VERDE COM VERMELHO","imagemLocal":"../online/imagens/22.jpg"},{"id":16718327399,"codigo":"56","nome":"MACACÃO LUXEFORM PRETO","imagemLocal":"../online/imagens/56.jpg"},{"id":16718327418,"codigo":"57","nome":"MACACÃO LUXERFORM ONÇA","imagemLocal":"../online/imagens/57.jpg"},{"id":16744781168,"codigo":"82","nome":"MACACÃO LYRA ONÇA","imagemLocal":"../online/imagens/82.jpg"},{"id":16744780470,"codigo":"81","nome":"MACACÃO LYRA ONÇA VERDE COM PINK","imagemLocal":"../online/imagens/81.jpg"},{"id":16718337493,"codigo":"59","nome":"MACACÃO MAGNIFIC PRETO","imagemLocal":"../online/imagens/59.jpg"},{"id":16748342870,"codigo":"460","nome":"MACACÃO NOZINHO MANGA LONGA LASER RETO LATERAL BORDÔ","imagemLocal":"../online/imagens/460.jpg"},{"id":16744470123,"codigo":"79","nome":"MACACÃO NYX PRETO","imagemLocal":"../online/imagens/79.jpg"},{"id":16744471649,"codigo":"80","nome":"MACACÃO NYX VERMELHO","imagemLocal":"../online/imagens/80.jpg"},{"id":16676387713,"codigo":"20","nome":"MACACÃO ONIX","imagemLocal":"../online/imagens/20.jpg"},{"id":16748323166,"codigo":"444","nome":"MACACÃO PHILADELPHIA ONÇA LARANJA","imagemLocal":"../online/imagens/444.jpg"},{"id":16718045749,"codigo":"45","nome":"MACACÃO PULSEFIT PRETO","imagemLocal":"../online/imagens/45.jpg"},{"id":16676388223,"codigo":"37","nome":"MACACÃO PULSEFIT VERMELHO","imagemLocal":"../online/imagens/37.jpg"},{"id":16718051859,"codigo":"50","nome":"MACACÃO RING PRETO","imagemLocal":"../online/imagens/50.jpg"},{"id":16748324471,"codigo":"446","nome":"MACACÃO SAFIRA MANGA LONGA BRANCO","imagemLocal":"../online/imagens/446.jpg"},{"id":16733842619,"codigo":"71","nome":"MACACÃO SCULPT PRETO","imagemLocal":"../online/imagens/71.jpg"},{"id":16733858827,"codigo":"72","nome":"MACACÃO SCULPT VERMELHO","imagemLocal":"../online/imagens/72.jpg"},{"id":16676388113,"codigo":"31","nome":"MACACÃO SLOGAN","imagemLocal":"../online/imagens/31.jpg"},{"id":16748345854,"codigo":"467","nome":"MACACÃO SUGGAR 3 ARGOLAS MIMOSA PINK COM PRETO","imagemLocal":"../online/imagens/467.jpg"},{"id":16748343873,"codigo":"462","nome":"MACACÃO SUGGAR X GEOMETRICO AMARELO","imagemLocal":"../online/imagens/462.jpg"},{"id":16748427435,"codigo":"485","nome":"MACACÃO TAÇA PRETO COM TULE","imagemLocal":"../online/imagens/485.jpg"},{"id":16748343978,"codigo":"463","nome":"MACACÃO TAÇA ZEBRA MATTE","imagemLocal":"../online/imagens/463.jpg"},{"id":16744863673,"codigo":"85","nome":"MACACÃO TIRAS PINK","imagemLocal":"../online/imagens/85.jpg"},{"id":16748365036,"codigo":"476","nome":"MACACÃO TIRAS PRETO","imagemLocal":"../online/imagens/476.jpg"},{"id":16676388045,"codigo":"29","nome":"MACACÃO TITANFIT","imagemLocal":"../online/imagens/29.jpg"},{"id":16748319185,"codigo":"438","nome":"MACACÃO TRANSPASSADO BRANCO","imagemLocal":"../online/imagens/438.jpg"},{"id":16676388075,"codigo":"30","nome":"MACACÃO VENUS","imagemLocal":"../online/imagens/30.jpg"},{"id":16719271796,"codigo":"63","nome":"MACACÃO VÉRTICE PRETO","imagemLocal":"../online/imagens/63.jpg"},{"id":16676387961,"codigo":"26","nome":"MACACÃO VEXA","imagemLocal":"../online/imagens/26.jpg"},{"id":16676388178,"codigo":"35","nome":"MACACÃO VITTA","imagemLocal":"../online/imagens/35.jpg"}];
+    const PRODUCT_MAP = Object.fromEntries(PRODUCTS.map(p => [String(p.id), p]));
+
+    const searchEl = document.getElementById('search');
+    const sortEl = document.getElementById('sort');
+    const gridEl = document.getElementById('grid');
+    const statsEl = document.getElementById('stats');
+    const modalEl = document.getElementById('modal');
+    const modalImgEl = document.getElementById('modalImg');
+    const cartCountEl = document.getElementById('cartCount');
+    const drawerCountEl = document.getElementById('drawerCount');
+    const cartDrawerEl = document.getElementById('cartDrawerBackdrop');
+    const cartBodyEl = document.getElementById('cartBody');
+    const customerNoteEl = document.getElementById('customerNote');
+    const sendWaBtn = document.getElementById('sendWaBtn');
+    const copyOrderBtn = document.getElementById('copyOrderBtn');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+
+    let cart = {};
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (saved && typeof saved === 'object') cart = saved;
+    } catch {}
+
+    function saveCart() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch {}
+    }
+
+    function totalQty() {
+      return Object.values(cart).reduce((acc, q) => acc + Number(q || 0), 0);
+    }
+
+    function openZoom(src) {
+      if (!src) return;
+      modalImgEl.src = src;
+      modalEl.classList.add('open');
+    }
+
+    function openCart() {
+      renderCart();
+      cartDrawerEl.classList.add('open');
+    }
+
+    function closeCart() {
+      cartDrawerEl.classList.remove('open');
+    }
+
+    function changeQty(id, delta) {
+      const key = String(id);
+      const prod = PRODUCT_MAP[key];
+      if (!prod) return;
+      const rawNext = Math.max(0, Number(cart[key] || 0) + delta);
+      const next = SHOW_STOCK ? Math.min(Math.max(1, Number(prod.estoque || 1)), rawNext) : rawNext;
+      if (next <= 0) delete cart[key];
+      else cart[key] = next;
+      saveCart();
+      updateBadges();
+      render();
+      if (cartDrawerEl.classList.contains('open')) renderCart();
+    }
+
+    function removeFromCart(id) {
+      delete cart[String(id)];
+      saveCart();
+      updateBadges();
+      render();
+      renderCart();
+    }
+
+    function updateBadges() {
+      const total = totalQty();
+      cartCountEl.textContent = total;
+      drawerCountEl.textContent = total;
+      const disabled = total === 0;
+      sendWaBtn.disabled = disabled;
+      copyOrderBtn.disabled = disabled;
+      clearCartBtn.disabled = disabled;
+    }
+
+    function buildOrderText() {
+      const entries = Object.entries(cart)
+        .filter(([, q]) => Number(q) > 0)
+        .map(([id, q]) => ({ prod: PRODUCT_MAP[id], qty: Number(q) }))
+        .filter((x) => Boolean(x.prod));
+
+      const note = customerNoteEl.value.trim();
+      const lines = [ORDER_HEADER];
+      if (note) lines.push('Cliente/Loja: ' + note);
+      lines.push('');
+      entries.forEach(({ prod, qty }, idx) => {
+        lines.push((idx + 1) + '. [' + (prod.codigo || prod.id) + '] ' + prod.nome + ' — Qtd: ' + qty);
+      });
+      lines.push('');
+      lines.push('Total de peças: ' + totalQty());
+      return lines.join('\n');
+    }
+
+    function renderCart() {
+      const entries = Object.entries(cart)
+        .filter(([, q]) => Number(q) > 0)
+        .map(([id, q]) => ({ prod: PRODUCT_MAP[id], qty: Number(q) }))
+        .filter((x) => Boolean(x.prod));
+
+      if (!entries.length) {
+        cartBodyEl.innerHTML = '<div class="cart-empty">Sua sacola está vazia. Escolha as peças no catálogo para montar seu pedido.</div>';
+        return;
+      }
+
+      cartBodyEl.innerHTML = entries.map(({ prod, qty }) => `
+        <div class="cart-item">
+          <img src="${prod.imagemLocal}" alt="${prod.nome.replace(/"/g, '&quot;')}" />
+          <div class="cart-item-info">
+            <div class="cart-item-sku">COD: ${prod.codigo || prod.id}${SHOW_STOCK ? ' • Est: ' + prod.estoque : ''}</div>
+            <div class="cart-item-name">${prod.nome}</div>
+            <div class="cart-item-actions">
+              <button class="qty-btn" type="button" onclick="changeQty('${prod.id}', -1)">−</button>
+              <span class="qty-val">${qty}</span>
+              <button class="qty-btn" type="button" onclick="changeQty('${prod.id}', 1)" ${SHOW_STOCK && qty >= prod.estoque ? 'disabled' : ''}>+</button>
+              <button class="remove-link" type="button" onclick="removeFromCart('${prod.id}')">Remover</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const sort = sortEl.value;
+
+      let list = PRODUCTS.filter(p => {
+        if (!q) return true;
+        return (p.nome || '').toLowerCase().includes(q) || (p.codigo || '').toLowerCase().includes(q);
+      });
+
+      list = [...list].sort((a, b) => {
+        if (SHOW_STOCK && sort === 'stock_desc') return b.estoque - a.estoque;
+        if (sort === 'code_az') return String(a.codigo || a.id).localeCompare(String(b.codigo || b.id), 'pt-BR', { numeric: true });
+        return (a.nome || '').localeCompare(b.nome || '', 'pt-BR');
+      });
+
+      statsEl.textContent = SHOW_STOCK
+        ? `Exibindo ${list.length} de ${PRODUCTS.length} peças com estoque disponível`
+        : `Exibindo ${list.length} de ${PRODUCTS.length} macacões disponíveis`;
+      gridEl.innerHTML = list.map(p => {
+        const qty = Number(cart[String(p.id)] || 0);
+        const actionHtml = qty > 0
+          ? `<div class="qty-row">
+              <button class="qty-btn" type="button" onclick="changeQty('${p.id}', -1)">−</button>
+              <span class="qty-val">${qty} na sacola</span>
+              <button class="qty-btn" type="button" onclick="changeQty('${p.id}', 1)" ${SHOW_STOCK && qty >= p.estoque ? 'disabled' : ''}>+</button>
+            </div>`
+          : `<button class="add-btn" type="button" onclick="changeQty('${p.id}', 1)">+ Adicionar à sacola</button>`;
+
+        return `
+        <article class="card">
+          <div class="thumb" onclick="openZoom('${p.imagemLocal || ''}')">
+            <img src="${p.imagemLocal}" loading="lazy" alt="${p.nome.replace(/"/g, '&quot;')}" />
+            <span class="zoom-hint">Ampliar</span>
+          </div>
+          <div class="body">
+            <div class="meta">
+              <span class="sku">COD: ${p.codigo || p.id}</span>
+              ${SHOW_STOCK ? `<span class="stock">Estoque: ${p.estoque}</span>` : ''}
+            </div>
+            <div class="name">${p.nome}</div>
+            ${actionHtml}
+          </div>
+        </article>
+      `;
+      }).join('');
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    sendWaBtn.addEventListener('click', () => {
+      if (!totalQty()) return;
+      const text = buildOrderText();
+      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text), '_blank');
+    });
+    copyOrderBtn.addEventListener('click', async () => {
+      if (!totalQty()) return;
+      try {
+        await navigator.clipboard.writeText(buildOrderText());
+        copyOrderBtn.textContent = 'Copiado!';
+        setTimeout(() => { copyOrderBtn.textContent = 'Copiar pedido'; }, 1800);
+      } catch {
+        alert(buildOrderText());
+      }
+    });
+    clearCartBtn.addEventListener('click', () => {
+      cart = {};
+      saveCart();
+      updateBadges();
+      render();
+      renderCart();
+    });
+
+    searchEl.addEventListener('input', render);
+    sortEl.addEventListener('change', render);
+    updateBadges();
+    render();
+  </script>
+</body>
+</html>
